@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOTOPAI.COM | Blockchain-Optimized Trading AI Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crypto-green: #00ff88;
+            --blockchain-purple: #9d4edd;
+            --ai-blue: #4d8bff;
+            --x402-orange: #ff6b35;
+            --dark-matrix: #0a0f1c;
+            --code-gray: #1a1f2e;
+            --led-glow: rgba(0, 255, 136, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: var(--dark-matrix);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* 区块链网络可视化 */
+        #blockchain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.8;
+        }
+        
+        /* 代码流背景 */
+        .code-stream {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 255, 136, 0.03) 10%,
+                rgba(157, 78, 221, 0.03) 30%,
+                rgba(77, 139, 255, 0.03) 50%,
+                rgba(255, 107, 53, 0.03) 70%,
+                transparent 100%
+            );
+            z-index: -2;
+            opacity: 0.2;
+        }
+        
+        /* X402协议动画 */
+        .x402-protocol {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 100vh;
+            height: 100vh;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            animation: protocolPulse 6s infinite alternate;
+        }
+        
+        @keyframes protocolPulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.2; }
+        }
+        
+        /* 主容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* 头部 */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            margin-bottom: 3rem;
+            border-bottom: 2px solid rgba(0, 255, 136, 0.4);
+            position: relative;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--crypto-green), transparent);
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--x402-orange));
+        }
+        
+        .logo {
+            font-family: 'Oxanium', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .logo-bot {
+            color: var(--ai-blue);
+            text-shadow: 0 0 15px rgba(77, 139, 255, 0.5);
+            animation: botGlow 3s infinite alternate;
+        }
+        
+        .logo-op {
+            color: var(--x402-orange);
+            text-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
+            animation: opGlow 3s infinite alternate-reverse;
+        }
+        
+        .logo-ai {
+            color: var(--crypto-green);
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            animation: aiGlow 3s infinite alternate;
+        }
+        
+        @keyframes botGlow {
+            0% { text-shadow: 0 0 10px rgba(77, 139, 255, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(77, 139, 255, 0.8); }
+        }
+        
+        @keyframes opGlow {
+            0% { text-shadow: 0 0 10px rgba(255, 107, 53, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(255, 107, 53, 0.8); }
+        }
+        
+        @keyframes aiGlow {
+            0% { text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+            100% { text-shadow: 0 0 25px rgba(0, 255, 136, 0.8); }
+        }
+        
+        .protocol-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            background: linear-gradient(90deg, rgba(0, 255, 136, 0.1), rgba(157, 78, 221, 0.1));
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+        
+        .protocol-item {
+            margin: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .protocol-label {
+            color: var(--x402-orange);
+            font-weight: 500;
+        }
+        
+        /* 核心概念 */
+        .core-concept {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 3rem;
+            background: rgba(26, 31, 46, 0.8);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .concept-title {
+            font-size: 2.2rem;
+            font-family: 'Oxanium', sans-serif;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--ai-blue), var(--crypto-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .concept-formula {
+            font-size: 1.5rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border-left: 4px solid var(--blockchain-purple);
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        .formula-part {
+            margin: 0 0.5rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+        }
+        
+        .bot-part {
+            background: rgba(77, 139, 255, 0.2);
+            color: var(--ai-blue);
+        }
+        
+        .op-part {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--x402-orange);
+        }
+        
+        .ai-part {
+            background: rgba(0, 255, 136, 0.2);
+            color: var(--crypto-green);
+        }
+        
+        /* X402协议说明 */
+        .x402-section {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(26, 31, 46, 0.8));
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 4rem 0;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            position: relative;
+        }
+        
+        .x402-section::before {
+            content: 'X402';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--x402-orange);
+            color: black;
+            font-family: 'Oxanium', sans-serif;
+            font-weight: 800;
+            padding: 0.5rem 2rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+        
+        .protocol-explanation {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            color: #ccc;
+        }
+        
+        .protocol-highlight {
+            color: var(--x402-orange);
+            font-weight: 600;
+        }
+        
+        /* 特性网格 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .feature {
+            background: rgba(26, 31, 46, 0.7);
+            border-radius: 10px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--ai-blue), var(--crypto-green));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: var(--blockchain-purple);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.1);
+        }
+        
+        .feature:hover::before {
+            opacity: 1;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--crypto-green);
+        }
+        
+        .feature-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: white;
+            font-family: 'Oxanium', sans-serif;
+        }
+        
+        .feature-desc {
+            color: #b0b0b0;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        /* 价格区域 */
+        .pricing-section {
+            background: rgba(10, 15, 28, 0.9);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--crypto-green), var(--blockchain-purple), var(--x402-orange));
+        }
+        
+        .crypto-price {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .price-amount {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--crypto-green);
+            text-shadow: 0 0 20px var(--led-glow);
+            font-family: 'Oxanium', sans-serif;
+        }
+        
+        .price-crypto {
+            font-size: 1.8rem;
+            color: var(--ai-blue);
+            background: rgba(77, 139, 255, 0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(77, 139, 255, 0.3);
+        }
+        
+        .price-note {
+            margin-top: 1.5rem;
+            color: #888;
+            font-size: 0.9rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+        
+        /* CTA按钮 */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--crypto-green), var(--ai-blue));
+            color: var(--dark-matrix);
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 1.2rem 3rem;
+            border-radius: 8px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Oxanium', sans-serif;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
+            background: linear-gradient(90deg, var(--ai-blue), var(--crypto-green));
+        }
+        
+        /* 联系方式 */
+        .contact-section {
+            background: rgba(26, 31, 46, 0.9);
+            border-radius: 15px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+            border: 1px solid rgba(77, 139, 255, 0.3);
+            position: relative;
+        }
+        
+        .contact-title {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--ai-blue);
+            font-family: 'Oxanium', sans-serif;
+        }
+        
+        .contact-subtitle {
+            color: var(--crypto-green);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+        
+        .contact-email {
+            font-size: 1.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+            color: var(--crypto-green);
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 1rem 0;
+            text-decoration: none;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .contact-email:hover {
+            background: rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
+        }
+        
+        .contact-note {
+            margin-top: 1.5rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* 页脚 */
+        footer {
+            margin-top: 5rem;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(26, 31, 46, 0.8);
+            color: #666;
+        }
+        
+        .footer-info {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .chain-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--crypto-green);
+            border-radius: 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+            animation: statusPulse 2s infinite;
+        }
+        
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .concept-title {
+                font-size: 1.8rem;
+            }
+            
+            .price-amount {
+                font-size: 3.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-email {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 区块链网络背景 -->
+    <canvas id="blockchain-canvas"></canvas>
+    <div class="code-stream"></div>
+    <div class="x402-protocol"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-bot">BOT</span><span class="logo-op">OP</span><span class="logo-ai">AI</span><span style="color: #666; font-size: 2rem;">.COM</span>
+            </div>
+            <div class="protocol-badge">
+                <div class="protocol-item">
+                    <span class="protocol-label">PROTOCOL:</span>
+                    <span>X402-ENABLED</span>
+                </div>
+                <div class="protocol-item">
+                    <span class="protocol-label">CHARS:</span>
+                    <span>7 + ".com"</span>
+                </div>
+                <div class="protocol-item">
+                    <span class="protocol-label">CONCEPT:</span>
+                    <span>BOT + TOP + AI</span>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <section class="core-concept">
+                <h1 class="concept-title">
+                    BLOCKCHAIN-OPTIMIZED TRADING AI
+                </h1>
+                
+                <div class="concept-formula">
+                    <span class="formula-part bot-part">BOT</span> 
+                    <span style="color: #666;">(Automated Trading Agent)</span>
+                    <span style="color: #666;"> + </span>
+                    <span class="formula-part op-part">TOP</span>
+                    <span style="color: #666;">(Optimal Performance)</span>
+                    <span style="color: #666;"> + </span>
+                    <span class="formula-part ai-part">AI</span>
+                    <span style="color: #666;">(Neural Intelligence)</span>
+                </div>
+                
+                <p style="max-width: 800px; margin: 2rem auto; line-height: 1.6;">
+                    The convergence of <strong style="color: var(--ai-blue);">autonomous trading bots</strong>, 
+                    <strong style="color: var(--x402-orange);">blockchain optimization protocols</strong>, and 
+                    <strong style="color: var(--crypto-green);">artificial intelligence</strong>. 
+                    BOTOPAI represents the next generation of decentralized finance infrastructure.
+                </p>
+            </section>
+            
+            <section class="x402-section">
+                <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--x402-orange);">
+                    X402 PROTOCOL INTEGRATION
+                </h2>
+                
+                <p class="protocol-explanation">
+                    The <span class="protocol-highlight">X402 protocol</span> enables seamless integration between 
+                    AI-driven trading algorithms and blockchain execution layers. This allows for:
+                </p>
+                
+                <ul style="margin: 1.5rem 0; padding-left: 2rem; color: #ccc;">
+                    <li style="margin: 0.8rem 0;">Trustless AI model execution on decentralized networks</li>
+                    <li style="margin: 0.8rem 0;">Real-time on-chain trading strategy optimization</li>
+                    <li style="margin: 0.8rem 0;">Provably fair AI decision verification</li>
+                    <li style="margin: 0.8rem 0;">Cross-chain liquidity aggregation for AI traders</li>
+                </ul>
+            </section>
+            
+            <section class="features">
+                <div class="feature">
+                    <div class="feature-icon">🤖</div>
+                    <div class="feature-title">AUTONOMOUS TRADING AGENTS</div>
+                    <div class="feature-desc">
+                        Self-learning trading bots that adapt to market conditions in real-time. 
+                        Powered by reinforcement learning and integrated with X402 for blockchain execution.
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">⛓️</div>
+                    <div class="feature-title">ON-CHAIN OPTIMIZATION</div>
+                    <div class="feature-desc">
+                        AI models optimized for blockchain constraints: gas efficiency, 
+                        MEV protection, cross-chain arbitrage, and decentralized settlement.
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">NEURAL FINANCE</div>
+                    <div class="feature-desc">
+                        Deep learning models for market prediction, risk assessment, and 
+                        portfolio optimization, verified on-chain for transparency.
+                    </div>
+                </div>
+            </section>
+            
+            <section class="pricing-section">
+                <h2 style="color: var(--blockchain-purple); margin-bottom: 1.5rem;">
+                    BLOCKCHAIN DOMAIN ACQUISITION
+                </h2>
+                
+                <div class="crypto-price">
+                    <div class="price-amount">$44,800</div>
+                    <div class="price-crypto">≈ 14.93 ETH</div>
+                </div>
+                
+                <p style="max-width: 600px; margin: 1.5rem auto; line-height: 1.5;">
+                    Strategic valuation for a 7-character .com domain representing the 
+                    convergence of AI and blockchain technology. Includes X402 protocol 
+                    integration framework and AI trading blueprint.
+                </p>
+                
+                <button class="cta-button" id="acquireButton">
+                    INITIATE SMART CONTRACT ACQUISITION
+                </button>
+                
+                <div class="price-note">
+                    CRYPTO PAYMENTS ACCEPTED • X402 PROTOCOL READY • AI FRAMEWORK INCLUDED
+                </div>
+            </section>
+            
+            <section class="contact-section" id="contact">
+                <div class="contact-title">DISTRIBUTED LEDGER COMMUNICATION</div>
+                <div class="contact-subtitle">ON-CHAIN MESSAGING VIA X402 PROTOCOL</div>
+                <div class="contact-email" id="emailDisplay">
+                    JOSHUA369X@GMAIL.COM
+                </div>
+                <div class="contact-note">
+                    ENCRYPTED • IMMUTABLE • DECENTRALIZED • 24/7 BLOCK CONFIRMATION
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <div class="footer-info">
+                BOTOPAI.COM | BLOCKCHAIN-OPTIMIZED TRADING AI PROTOCOL
+            </div>
+            <div class="footer-info">
+                NETWORK STATUS: <span class="chain-status">X402 ACTIVE • AI SYNCED • BLOCKS VALIDATED</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // 区块链网络可视化
+        const canvas = document.getElementById('blockchain-canvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+        let transactions = [];
+        const nodeCount = 30;
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        class BlockchainNode {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 6 + 3;
+                this.type = Math.random() > 0.66 ? 'miner' : Math.random() > 0.33 ? 'validator' : 'node';
+                this.color = this.type === 'miner' ? 'rgba(255, 107, 53, 0.9)' : 
+                            this.type === 'validator' ? 'rgba(0, 255, 136, 0.9)' : 'rgba(77, 139, 255, 0.9)';
+                this.pulse = Math.random() * Math.PI * 2;
+                this.pulseSpeed = Math.random() * 0.03 + 0.01;
+                this.connections = [];
+                this.maxConnections = Math.floor(Math.random() * 3) + 2;
+            }
+            
+            update() {
+                this.pulse += this.pulseSpeed;
+                if (this.pulse > Math.PI * 2) this.pulse = 0;
+                
+                // 轻微浮动
+                this.x += (Math.random() - 0.5) * 0.3;
+                this.y += (Math.random() - 0.5) * 0.3;
+                
+                // 保持在边界内
+                this.x = Math.max(this.size, Math.min(canvas.width - this.size, this.x));
+                this.y = Math.max(this.size, Math.min(canvas.height - this.size, this.y));
+            }
+            
+            draw() {
+                const pulseSize = Math.sin(this.pulse) * 2;
+                
+                // 绘制节点
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size + pulseSize, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                // 节点光环
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size + pulseSize + 5, 0, Math.PI * 2);
+                ctx.strokeStyle = this.color.replace('0.9', '0.3');
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
+        
+        class Transaction {
+            constructor(fromNode, toNode) {
+                this.from = fromNode;
+                this.to = toNode;
+                this.progress = 0;
+                this.speed = Math.random() * 0.02 + 0.01;
+                this.color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.8)`;
+                this.size = Math.random() * 3 + 1;
+            }
+            
+            update() {
+                this.progress += this.speed;
+                return this.progress <= 1;
+            }
+            
+            draw() {
+                const x = this.from.x + (this.to.x - this.from.x) * this.progress;
+                const y = this.from.y + (this.to.y - this.from.y) * this.progress;
+                
+                // 绘制交易点
+                ctx.beginPath();
+                ctx.arc(x, y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                
+                // 绘制交易轨迹
+                ctx.beginPath();
+                ctx.moveTo(this.from.x, this.from.y);
+                ctx.lineTo(x, y);
+                ctx.strokeStyle = this.color.replace('0.8', '0.2');
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+        
+        function initBlockchain() {
+            nodes = [];
+            for (let i = 0; i < nodeCount; i++) {
+                nodes.push(new BlockchainNode());
+            }
+            
+            // 创建节点连接
+            nodes.forEach(node => {
+                for (let i = 0; i < node.maxConnections; i++) {
+                    const randomNode = nodes[Math.floor(Math.random() * nodes.length)];
+                    if (randomNode !== node && !node.connections.includes(randomNode)) {
+                        node.connections.push(randomNode);
+                    }
+                }
+            });
+        }
+        
+        function drawConnections() {
+            nodes.forEach(node => {
+                node.connections.forEach(target => {
+                    const dx = node.x - target.x;
+                    const dy = node.y - target.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 300) {
+                        const opacity = 0.3 * (1 - distance / 300);
+                        ctx.beginPath();
+                        ctx.moveTo(node.x, node.y);
+                        ctx.lineTo(target.x, target.y);
+                        ctx.strokeStyle = `rgba(157, 78, 221, ${opacity})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                });
+            });
+        }
+        
+        function createRandomTransaction() {
+            if (Math.random() < 0.05 && nodes.length >= 2) {
+                const fromIndex = Math.floor(Math.random() * nodes.length);
+                let toIndex;
+                do {
+                    toIndex = Math.floor(Math.random() * nodes.length);
+                } while (toIndex === fromIndex);
+                
+                transactions.push(new Transaction(nodes[fromIndex], nodes[toIndex]));
+            }
+        }
+        
+        function animate() {
+            ctx.fillStyle = 'rgba(10, 15, 28, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 绘制连接
+            drawConnections();
+            
+            // 更新和绘制节点
+            nodes.forEach(node => {
+                node.update();
+                node.draw();
+            });
+            
+            // 创建新交易
+            createRandomTransaction();
+            
+            // 更新和绘制交易
+            transactions = transactions.filter(transaction => {
+                const stillActive = transaction.update();
+                if (stillActive) {
+                    transaction.draw();
+                }
+                return stillActive;
+            });
+            
+            // 绘制区块确认效果
+            if (Math.random() < 0.01) {
+                const node = nodes[Math.floor(Math.random() * nodes.length)];
+                
+                const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, 50);
+                gradient.addColorStop(0, node.color.replace('0.9', '0.6'));
+                gradient.addColorStop(1, node.color.replace('0.9', '0'));
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(node.x - 50, node.y - 50, 100, 100);
+            }
+            
+            requestAnimationFrame(animate);
+        }
+        
+        initBlockchain();
+        animate();
+        
+        // 交互功能
+        const acquireButton = document.getElementById('acquireButton');
+        const emailDisplay = document.getElementById('emailDisplay');
+        
+        acquireButton.addEventListener('click', function() {
+            const originalText = this.textContent;
+            this.textContent = 'DEPLOYING SMART CONTRACT...';
+            this.style.background = 'linear-gradient(90deg, var(--blockchain-purple), var(--x402-orange))';
+            
+            setTimeout(() => {
+                this.textContent = 'VERIFYING ON-CHAIN TRANSACTION...';
+                
+                setTimeout(() => {
+                    window.location.href = 'mailto:joshua369x@gmail.com?subject=Botopai.com%20Domain%20Acquisition%20(X402%20Protocol)&body=I%20am%20interested%20in%20acquiring%20Botopai.com%20for%20%2444,800%20for%20Blockchain-AI%20integration.%20Crypto%20payment%20available.%20Please%20provide%20details.';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = 'linear-gradient(90deg, var(--crypto-green), var(--ai-blue))';
+                    }, 3000);
+                }, 1500);
+            }, 1500);
+        });
+        
+        emailDisplay.addEventListener('click', function() {
+            const originalText = this.textContent;
+            this.textContent = 'ADDRESS COPIED TO MEMPOOL ✓';
+            this.style.background = 'rgba(0, 255, 0, 0.2)';
+            this.style.color = '#00ff00';
+            
+            navigator.clipboard.writeText('joshua369x@gmail.com').then(() => {
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = 'rgba(0, 255, 136, 0.1)';
+                    this.style.color = 'var(--crypto-green)';
+                }, 2000);
+            });
+        });
+        
+        // 键盘快捷键：B键添加新区块
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'b' || e.key === 'B') {
+                // 添加新节点
+                nodes.push(new BlockchainNode());
+                
+                // 创建交易爆发
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        if (nodes.length >= 2) {
+                            const fromIndex = Math.floor(Math.random() * nodes.length);
+                            let toIndex;
+                            do {
+                                toIndex = Math.floor(Math.random() * nodes.length);
+                            } while (toIndex === fromIndex);
+                            
+                            transactions.push(new Transaction(nodes[fromIndex], nodes[toIndex]));
+                        }
+                    }, i * 100);
+                }
+            }
+        });
+        
+        // 页面加载效果
+        window.addEventListener('load', () => {
+            document.querySelector('.logo').style.opacity = '1';
+            
+            // 特性卡片延迟显示
+            const features = document.querySelectorAll('.feature');
+            features.forEach((feature, index) => {
+                setTimeout(() => {
+                    feature.style.opacity = '1';
+                    feature.style.transform = 'translateY(0)';
+                }, 300 + index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
