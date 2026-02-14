@@ -3,940 +3,541 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOTOPAI.COM | Blockchain-Optimized Trading AI Protocol</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- SEO Optimization -->
+    <title>BotopAI.com | Premium Domain for AI Bot Operations & Robotics</title>
+    <meta name="description" content="For Sale: BotopAI.com. The definitive domain for Bot Operations, Top-Tier AI, and Web3 Robotics. Perfect for Autonomous Agents, LLM Infrastructure, and Automation.">
+    <meta name="keywords" content="BotopAI, Bot Operations, Top AI, Web3 Bots, Robotics Domain, AI Agent, Automation, Premium Domain, Spaceship">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="BotopAI.com is for Sale - $1,800">
+    <meta property="og:description" content="Acquire the ultimate brand for the Bot Economy. Secure BotopAI.com today.">
+    <meta property="og:type" content="website">
+
     <style>
         :root {
-            --crypto-green: #00ff88;
-            --blockchain-purple: #9d4edd;
-            --ai-blue: #4d8bff;
-            --x402-orange: #ff6b35;
-            --dark-matrix: #0a0f1c;
-            --code-gray: #1a1f2e;
-            --led-glow: rgba(0, 255, 136, 0.3);
+            --cyan: #00f3ff;     /* Bot/Ops Color */
+            --purple: #bc13fe;   /* AI Color */
+            --bg: #030305;
+            --panel: rgba(15, 15, 25, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
         }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+
         body {
-            font-family: 'IBM Plex Mono', monospace;
-            background-color: var(--dark-matrix);
-            color: #e0e0e0;
-            min-height: 100vh;
+            background-color: var(--bg);
+            color: #fff;
             overflow-x: hidden;
-            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        
-        /* 区块链网络可视化 */
-        #blockchain-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            opacity: 0.8;
-        }
-        
-        /* 代码流背景 */
-        .code-stream {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(
-                to bottom,
-                transparent 0%,
-                rgba(0, 255, 136, 0.03) 10%,
-                rgba(157, 78, 221, 0.03) 30%,
-                rgba(77, 139, 255, 0.03) 50%,
-                rgba(255, 107, 53, 0.03) 70%,
-                transparent 100%
-            );
-            z-index: -2;
-            opacity: 0.2;
-        }
-        
-        /* X402协议动画 */
-        .x402-protocol {
+
+        /* --- 1. Background Robot (Pure CSS & Geometry) --- */
+        .robot-layer {
             position: fixed;
             top: 50%;
             left: 50%;
-            width: 100vh;
-            height: 100vh;
             transform: translate(-50%, -50%);
-            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.6;
+        }
+
+        /* The Robot Head Shape */
+        .mecha-head {
+            width: 300px;
+            height: 380px;
+            background: linear-gradient(180deg, #1a1a2e, #000);
+            clip-path: polygon(
+                20% 0%, 80% 0%, 100% 20%, 100% 70%, 85% 100%, 
+                15% 100%, 0% 70%, 0% 20%
+            );
+            position: relative;
+            border: 2px solid #333;
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
+        }
+
+        /* Glowing Eyes / Visor */
+        .visor {
+            position: absolute;
+            top: 35%;
+            left: 10%;
+            width: 80%;
+            height: 40px;
+            background: #000;
+            border: 1px solid var(--purple);
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(188, 19, 254, 0.3);
+        }
+
+        .visor::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+            transform: translateX(-100%);
+            animation: scanVisor 3s infinite ease-in-out;
+            opacity: 0.8;
+        }
+
+        /* Mechanical Details */
+        .detail-line {
+            position: absolute;
+            background: var(--cyan);
+            opacity: 0.3;
+        }
+        .d1 { width: 2px; height: 50px; bottom: 20px; left: 30%; }
+        .d2 { width: 2px; height: 50px; bottom: 20px; right: 30%; }
+        .d3 { width: 60%; height: 1px; top: 20%; left: 20%; }
+
+        @keyframes scanVisor {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Canvas for Neural Network connecting to Robot */
+        #neuralCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             z-index: -1;
-            animation: protocolPulse 6s infinite alternate;
         }
-        
-        @keyframes protocolPulse {
-            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
-            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.2; }
+
+        /* --- 2. Typography Effects --- */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
         }
-        
-        /* 主容器 */
-        .container {
-            max-width: 1100px;
+
+        .brand-container {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .domain-name {
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 900;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Botop: Structural, Glitchy, Cyan */
+        .part-botop {
+            color: var(--cyan);
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+            animation: glitchText 4s infinite;
+        }
+
+        /* AI: High Energy, Pulse, Purple */
+        .part-ai {
+            color: var(--purple);
+            font-style: italic;
+            margin-left: 5px;
+            text-shadow: 0 0 20px var(--purple), 0 0 40px var(--purple);
+            animation: pulseAI 2s infinite alternate;
+        }
+
+        /* .com: Code, Typewriter */
+        .part-com {
+            font-size: 0.4em;
+            color: #888;
+            font-family: 'Courier New', monospace;
+            border-right: 3px solid #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            margin-left: 10px;
+            animation: typeType 3.5s steps(4) infinite, blinkCursor 0.8s infinite;
+            display: inline-block;
+            vertical-align: super;
+            width: 4ch; 
+        }
+
+        @keyframes glitchText {
+            0% { transform: translate(0); }
+            2% { transform: translate(-2px, 2px); }
+            4% { transform: translate(2px, -2px); }
+            6% { transform: translate(0); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes pulseAI {
+            from { text-shadow: 0 0 10px var(--purple); opacity: 0.9; }
+            to { text-shadow: 0 0 30px var(--purple), 0 0 10px #fff; opacity: 1; transform: scale(1.02); }
+        }
+
+        @keyframes typeType {
+            0%, 50% { width: 0; opacity: 0; }
+            60%, 90% { width: 4ch; opacity: 1; }
+            100% { width: 4ch; opacity: 1; }
+        }
+        @keyframes blinkCursor { 50% { border-color: transparent; } }
+
+        .tagline {
+            font-family: monospace;
+            color: #aaa;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.6);
+            padding: 5px 10px;
+        }
+
+        /* --- 3. Pricing & CTA --- */
+        .offer-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .price { font-size: 3rem; font-weight: bold; margin-bottom: 0.5rem; }
+        .terms { color: var(--cyan); margin-bottom: 2rem; font-size: 1.1rem; }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            border-radius: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-bottom: 15px;
+            border: none;
+        }
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(188, 19, 254, 0.4);
+        }
+
+        .btn-contact {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #555;
+            padding: 12px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-contact:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.05); }
+
+        /* --- 4. Grid Section (12 Fields) --- */
+        .use-cases {
+            padding: 4rem 2rem;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 2rem;
             position: relative;
             z-index: 2;
         }
-        
-        /* 头部 */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2rem 0;
-            margin-bottom: 3rem;
-            border-bottom: 2px solid rgba(0, 255, 136, 0.4);
-            position: relative;
-        }
-        
-        header::before {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 200px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--crypto-green), transparent);
-        }
-        
-        header::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            right: 0;
-            width: 200px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--x402-orange));
-        }
-        
-        .logo {
-            font-family: 'Oxanium', sans-serif;
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        
-        .logo-bot {
-            color: var(--ai-blue);
-            text-shadow: 0 0 15px rgba(77, 139, 255, 0.5);
-            animation: botGlow 3s infinite alternate;
-        }
-        
-        .logo-op {
-            color: var(--x402-orange);
-            text-shadow: 0 0 15px rgba(255, 107, 53, 0.5);
-            animation: opGlow 3s infinite alternate-reverse;
-        }
-        
-        .logo-ai {
-            color: var(--crypto-green);
-            text-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
-            animation: aiGlow 3s infinite alternate;
-        }
-        
-        @keyframes botGlow {
-            0% { text-shadow: 0 0 10px rgba(77, 139, 255, 0.5); }
-            100% { text-shadow: 0 0 25px rgba(77, 139, 255, 0.8); }
-        }
-        
-        @keyframes opGlow {
-            0% { text-shadow: 0 0 10px rgba(255, 107, 53, 0.5); }
-            100% { text-shadow: 0 0 25px rgba(255, 107, 53, 0.8); }
-        }
-        
-        @keyframes aiGlow {
-            0% { text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
-            100% { text-shadow: 0 0 25px rgba(0, 255, 136, 0.8); }
-        }
-        
-        .protocol-badge {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.9rem;
-            background: linear-gradient(90deg, rgba(0, 255, 136, 0.1), rgba(157, 78, 221, 0.1));
-            padding: 0.8rem 1.2rem;
-            border-radius: 6px;
-            border: 1px solid rgba(0, 255, 136, 0.3);
-        }
-        
-        .protocol-item {
-            margin: 0.3rem 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .protocol-label {
-            color: var(--x402-orange);
-            font-weight: 500;
-        }
-        
-        /* 核心概念 */
-        .core-concept {
+
+        .section-title {
             text-align: center;
-            margin: 4rem 0;
-            padding: 3rem;
-            background: rgba(26, 31, 46, 0.8);
-            border-radius: 15px;
-            border: 1px solid rgba(0, 255, 136, 0.2);
-            backdrop-filter: blur(10px);
-        }
-        
-        .concept-title {
-            font-size: 2.2rem;
-            font-family: 'Oxanium', sans-serif;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(to right, var(--ai-blue), var(--crypto-green));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        
-        .concept-formula {
             font-size: 1.5rem;
-            margin: 2rem 0;
-            padding: 1.5rem;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 10px;
-            border-left: 4px solid var(--blockchain-purple);
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        
-        .formula-part {
-            margin: 0 0.5rem;
-            padding: 0.3rem 0.8rem;
-            border-radius: 4px;
-        }
-        
-        .bot-part {
-            background: rgba(77, 139, 255, 0.2);
-            color: var(--ai-blue);
-        }
-        
-        .op-part {
-            background: rgba(255, 107, 53, 0.2);
-            color: var(--x402-orange);
-        }
-        
-        .ai-part {
-            background: rgba(0, 255, 136, 0.2);
-            color: var(--crypto-green);
-        }
-        
-        /* X402协议说明 */
-        .x402-section {
-            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(26, 31, 46, 0.8));
-            border-radius: 15px;
-            padding: 3rem;
-            margin: 4rem 0;
-            border: 1px solid rgba(255, 107, 53, 0.3);
-            position: relative;
-        }
-        
-        .x402-section::before {
-            content: 'X402';
-            position: absolute;
-            top: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--x402-orange);
-            color: black;
-            font-family: 'Oxanium', sans-serif;
-            font-weight: 800;
-            padding: 0.5rem 2rem;
-            border-radius: 20px;
-            font-size: 1.2rem;
+            color: var(--cyan);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
             letter-spacing: 3px;
         }
-        
-        .protocol-explanation {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin: 1.5rem 0;
-            color: #ccc;
-        }
-        
-        .protocol-highlight {
-            color: var(--x402-orange);
-            font-weight: 600;
-        }
-        
-        /* 特性网格 */
-        .features {
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
         }
-        
-        .feature {
-            background: rgba(26, 31, 46, 0.7);
-            border-radius: 10px;
-            padding: 2rem;
-            border: 1px solid rgba(0, 255, 136, 0.1);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .feature::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--ai-blue), var(--crypto-green));
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .feature:hover {
-            transform: translateY(-5px);
-            border-color: var(--blockchain-purple);
-            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.1);
-        }
-        
-        .feature:hover::before {
-            opacity: 1;
-        }
-        
-        .feature-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--crypto-green);
-        }
-        
-        .feature-title {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: white;
-            font-family: 'Oxanium', sans-serif;
-        }
-        
-        .feature-desc {
-            color: #b0b0b0;
-            line-height: 1.5;
-            font-size: 0.95rem;
-        }
-        
-        /* 价格区域 */
-        .pricing-section {
-            background: rgba(10, 15, 28, 0.9);
-            border-radius: 15px;
-            padding: 3rem;
-            margin: 4rem 0;
-            text-align: center;
-            border: 1px solid rgba(157, 78, 221, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .pricing-section::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--crypto-green), var(--blockchain-purple), var(--x402-orange));
-        }
-        
-        .crypto-price {
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
             display: flex;
-            justify-content: center;
-            align-items: baseline;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-            gap: 2rem;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
         }
-        
-        .price-amount {
-            font-size: 4.5rem;
-            font-weight: 800;
-            color: var(--crypto-green);
-            text-shadow: 0 0 20px var(--led-glow);
-            font-family: 'Oxanium', sans-serif;
+        .card:hover {
+            border-color: var(--purple);
+            transform: translateY(-5px);
+            background: rgba(25, 25, 40, 0.9);
         }
+
+        .icon-box { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; }
+        .card h3 { font-size: 0.95rem; color: #eee; font-weight: 500; }
+
+        /* --- CSS Animations for 12 Fields --- */
         
-        .price-crypto {
-            font-size: 1.8rem;
-            color: var(--ai-blue);
-            background: rgba(77, 139, 255, 0.1);
-            padding: 0.5rem 1.5rem;
-            border-radius: 8px;
-            border: 1px solid rgba(77, 139, 255, 0.3);
-        }
-        
-        .price-note {
-            margin-top: 1.5rem;
-            color: #888;
-            font-size: 0.9rem;
-            font-family: 'IBM Plex Mono', monospace;
-        }
-        
-        /* CTA按钮 */
-        .cta-button {
-            display: inline-block;
-            background: linear-gradient(90deg, var(--crypto-green), var(--ai-blue));
-            color: var(--dark-matrix);
-            font-weight: 700;
-            font-size: 1.2rem;
-            padding: 1.2rem 3rem;
-            border-radius: 8px;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.3);
-            border: none;
-            cursor: pointer;
-            font-family: 'Oxanium', sans-serif;
-        }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 255, 136, 0.5);
-            background: linear-gradient(90deg, var(--ai-blue), var(--crypto-green));
-        }
-        
-        /* 联系方式 */
-        .contact-section {
-            background: rgba(26, 31, 46, 0.9);
-            border-radius: 15px;
-            padding: 3rem;
-            margin: 4rem 0;
-            text-align: center;
-            border: 1px solid rgba(77, 139, 255, 0.3);
-            position: relative;
-        }
-        
-        .contact-title {
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            color: var(--ai-blue);
-            font-family: 'Oxanium', sans-serif;
-        }
-        
-        .contact-subtitle {
-            color: var(--crypto-green);
-            margin-bottom: 2rem;
-            font-size: 1rem;
-        }
-        
-        .contact-email {
-            font-size: 1.5rem;
-            font-family: 'IBM Plex Mono', monospace;
-            color: var(--crypto-green);
-            background: rgba(0, 255, 136, 0.1);
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            display: inline-block;
-            margin: 1rem 0;
-            text-decoration: none;
-            border: 1px solid rgba(0, 255, 136, 0.3);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .contact-email:hover {
-            background: rgba(0, 255, 136, 0.2);
-            box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
-        }
-        
-        .contact-note {
-            margin-top: 1.5rem;
-            color: #777;
-            font-size: 0.9rem;
-        }
-        
-        /* 页脚 */
+        /* 1. Web3 Agents */
+        .i-web3 div { width: 20px; height: 20px; border: 2px solid var(--cyan); transform: rotate(45deg); animation: spin3D 3s infinite linear; }
+        @keyframes spin3D { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(180deg) rotateY(180deg); } }
+
+        /* 2. Robotics */
+        .i-robot div { width: 30px; height: 10px; border: 1px solid #fff; position: relative; }
+        .i-robot div::after { content:''; position: absolute; width: 5px; height: 5px; background: var(--purple); top: 2px; animation: scanX 2s infinite alternate; }
+        @keyframes scanX { from { left: 2px; } to { left: 22px; } }
+
+        /* 3. Generative AI */
+        .i-gen div { width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 20px solid var(--purple); animation: grow 1.5s infinite; }
+        @keyframes grow { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.1); } }
+
+        /* 4. Top Tier AI */
+        .i-top div { width: 4px; height: 20px; background: var(--cyan); box-shadow: 8px -5px var(--cyan), -8px 5px var(--cyan); animation: barEq 1s infinite alternate; }
+        @keyframes barEq { from { height: 10px; } to { height: 25px; } }
+
+        /* 5. Trading Bots */
+        .i-trade div { width: 25px; height: 25px; border-left: 2px solid #0f0; border-bottom: 2px solid #0f0; }
+        .i-trade div::after { content:''; position: absolute; bottom:0; left:0; width: 10px; height: 10px; background: #0f0; animation: moveChart 2s infinite steps(4); }
+        @keyframes moveChart { 0% { transform: translate(0,0); } 100% { transform: translate(15px, -15px); } }
+
+        /* 6. Logistics */
+        .i-log div { width: 12px; height: 12px; border: 1px solid #fff; animation: boxMove 2s infinite; }
+        @keyframes boxMove { 0% { transform: translateX(-10px); } 50% { transform: translateX(10px) rotate(90deg); } 100% { transform: translateX(-10px); } }
+
+        /* 7. Defense/Security */
+        .i-sec div { width: 24px; height: 24px; border: 2px solid var(--purple); border-radius: 50%; border-top-color: transparent; animation: radar 1.5s infinite linear; }
+        @keyframes radar { to { transform: rotate(360deg); } }
+
+        /* 8. Medical */
+        .i-med div { width: 8px; height: 24px; background: #ff0055; position: relative; }
+        .i-med div::after { content:''; position: absolute; width: 24px; height: 8px; background: #ff0055; left: -8px; top: 8px; }
+
+        /* 9. Customer Service */
+        .i-cs div { width: 26px; height: 18px; border: 2px solid #fff; border-radius: 50% 50% 0 50%; animation: talk 1s infinite alternate; }
+        @keyframes talk { from { border-color: #fff; } to { border-color: var(--cyan); } }
+
+        /* 10. IoT */
+        .i-iot div { width: 6px; height: 6px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 4px #333, 0 0 0 6px var(--cyan); animation: signal 2s infinite; }
+        @keyframes signal { 0% { box-shadow: 0 0 0 0 rgba(0,243,255,0.8); } 100% { box-shadow: 0 0 0 15px rgba(0,243,255,0); } }
+
+        /* 11. Metaverse */
+        .i-meta div { width: 25px; height: 15px; border: 2px solid var(--purple); border-radius: 10px; animation: glitchBorder 0.2s infinite; }
+        @keyframes glitchBorder { 0% { transform: translate(0); } 20% { transform: translate(-1px, 1px); } 40% { transform: translate(1px, -1px); } }
+
+        /* 12. Space AI */
+        .i-space div { width: 8px; height: 8px; background: #fff; border-radius: 50%; box-shadow: 0 0 10px #fff; animation: orbit 4s linear infinite; }
+        @keyframes orbit { 0% { transform: rotate(0deg) translateX(10px) rotate(0deg); } 100% { transform: rotate(360deg) translateX(10px) rotate(-360deg); } }
+
+
+        /* --- Footer & Utilities --- */
         footer {
-            margin-top: 5rem;
-            padding: 2rem 0;
             text-align: center;
-            border-top: 1px solid rgba(26, 31, 46, 0.8);
-            color: #666;
+            padding: 2rem;
+            color: #555;
+            font-size: 0.8rem;
+            border-top: 1px solid #111;
+            margin-top: auto;
+            z-index: 2;
         }
-        
-        .footer-info {
-            margin-top: 1rem;
-            font-size: 0.9rem;
-        }
-        
-        .chain-status {
-            display: inline-block;
-            padding: 0.5rem 1.5rem;
-            background: rgba(0, 255, 136, 0.1);
-            color: var(--crypto-green);
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--cyan);
+            color: #000;
+            padding: 10px 20px;
             border-radius: 20px;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 0.9rem;
-            margin-left: 1rem;
-            animation: statusPulse 2s infinite;
+            font-weight: bold;
+            display: none;
+            z-index: 100;
         }
-        
-        @keyframes statusPulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-        
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
-            }
-            
-            header {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-            
-            .logo {
-                font-size: 2.2rem;
-            }
-            
-            .concept-title {
-                font-size: 1.8rem;
-            }
-            
-            .price-amount {
-                font-size: 3.5rem;
-            }
-            
-            .features {
-                grid-template-columns: 1fr;
-            }
-            
-            .contact-email {
-                font-size: 1.2rem;
-                padding: 0.8rem 1.5rem;
-                word-break: break-all;
-            }
+
+        @media (max-width: 600px) {
+            .domain-name { font-size: 3rem; flex-direction: column; }
+            .part-com { font-size: 1rem; margin-top: 10px; width: auto; animation: none; border: none; }
+            .mecha-head { transform: scale(0.7); }
         }
     </style>
 </head>
 <body>
-    <!-- 区块链网络背景 -->
-    <canvas id="blockchain-canvas"></canvas>
-    <div class="code-stream"></div>
-    <div class="x402-protocol"></div>
-    
-    <div class="container">
-        <header>
-            <div class="logo">
-                <span class="logo-bot">BOT</span><span class="logo-op">OP</span><span class="logo-ai">AI</span><span style="color: #666; font-size: 2rem;">.COM</span>
-            </div>
-            <div class="protocol-badge">
-                <div class="protocol-item">
-                    <span class="protocol-label">PROTOCOL:</span>
-                    <span>X402-ENABLED</span>
-                </div>
-                <div class="protocol-item">
-                    <span class="protocol-label">CHARS:</span>
-                    <span>7 + ".com"</span>
-                </div>
-                <div class="protocol-item">
-                    <span class="protocol-label">CONCEPT:</span>
-                    <span>BOT + TOP + AI</span>
-                </div>
-            </div>
-        </header>
-        
-        <main>
-            <section class="core-concept">
-                <h1 class="concept-title">
-                    BLOCKCHAIN-OPTIMIZED TRADING AI
-                </h1>
-                
-                <div class="concept-formula">
-                    <span class="formula-part bot-part">BOT</span> 
-                    <span style="color: #666;">(Automated Trading Agent)</span>
-                    <span style="color: #666;"> + </span>
-                    <span class="formula-part op-part">TOP</span>
-                    <span style="color: #666;">(Optimal Performance)</span>
-                    <span style="color: #666;"> + </span>
-                    <span class="formula-part ai-part">AI</span>
-                    <span style="color: #666;">(Neural Intelligence)</span>
-                </div>
-                
-                <p style="max-width: 800px; margin: 2rem auto; line-height: 1.6;">
-                    The convergence of <strong style="color: var(--ai-blue);">autonomous trading bots</strong>, 
-                    <strong style="color: var(--x402-orange);">blockchain optimization protocols</strong>, and 
-                    <strong style="color: var(--crypto-green);">artificial intelligence</strong>. 
-                    BOTOPAI represents the next generation of decentralized finance infrastructure.
-                </p>
-            </section>
-            
-            <section class="x402-section">
-                <h2 style="text-align: center; margin-bottom: 1.5rem; color: var(--x402-orange);">
-                    X402 PROTOCOL INTEGRATION
-                </h2>
-                
-                <p class="protocol-explanation">
-                    The <span class="protocol-highlight">X402 protocol</span> enables seamless integration between 
-                    AI-driven trading algorithms and blockchain execution layers. This allows for:
-                </p>
-                
-                <ul style="margin: 1.5rem 0; padding-left: 2rem; color: #ccc;">
-                    <li style="margin: 0.8rem 0;">Trustless AI model execution on decentralized networks</li>
-                    <li style="margin: 0.8rem 0;">Real-time on-chain trading strategy optimization</li>
-                    <li style="margin: 0.8rem 0;">Provably fair AI decision verification</li>
-                    <li style="margin: 0.8rem 0;">Cross-chain liquidity aggregation for AI traders</li>
-                </ul>
-            </section>
-            
-            <section class="features">
-                <div class="feature">
-                    <div class="feature-icon">🤖</div>
-                    <div class="feature-title">AUTONOMOUS TRADING AGENTS</div>
-                    <div class="feature-desc">
-                        Self-learning trading bots that adapt to market conditions in real-time. 
-                        Powered by reinforcement learning and integrated with X402 for blockchain execution.
-                    </div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">⛓️</div>
-                    <div class="feature-title">ON-CHAIN OPTIMIZATION</div>
-                    <div class="feature-desc">
-                        AI models optimized for blockchain constraints: gas efficiency, 
-                        MEV protection, cross-chain arbitrage, and decentralized settlement.
-                    </div>
-                </div>
-                <div class="feature">
-                    <div class="feature-icon">🧠</div>
-                    <div class="feature-title">NEURAL FINANCE</div>
-                    <div class="feature-desc">
-                        Deep learning models for market prediction, risk assessment, and 
-                        portfolio optimization, verified on-chain for transparency.
-                    </div>
-                </div>
-            </section>
-            
-            <section class="pricing-section">
-                <h2 style="color: var(--blockchain-purple); margin-bottom: 1.5rem;">
-                    BLOCKCHAIN DOMAIN ACQUISITION
-                </h2>
-                
-                <div class="crypto-price">
-                    <div class="price-amount">$44,800</div>
-                    <div class="price-crypto">≈ 14.93 ETH</div>
-                </div>
-                
-                <p style="max-width: 600px; margin: 1.5rem auto; line-height: 1.5;">
-                    Strategic valuation for a 7-character .com domain representing the 
-                    convergence of AI and blockchain technology. Includes X402 protocol 
-                    integration framework and AI trading blueprint.
-                </p>
-                
-                <button class="cta-button" id="acquireButton">
-                    INITIATE SMART CONTRACT ACQUISITION
-                </button>
-                
-                <div class="price-note">
-                    CRYPTO PAYMENTS ACCEPTED • X402 PROTOCOL READY • AI FRAMEWORK INCLUDED
-                </div>
-            </section>
-            
-            <section class="contact-section" id="contact">
-                <div class="contact-title">DISTRIBUTED LEDGER COMMUNICATION</div>
-                <div class="contact-subtitle">ON-CHAIN MESSAGING VIA X402 PROTOCOL</div>
-                <div class="contact-email" id="emailDisplay">
-                    JOSHUA369X@GMAIL.COM
-                </div>
-                <div class="contact-note">
-                    ENCRYPTED • IMMUTABLE • DECENTRALIZED • 24/7 BLOCK CONFIRMATION
-                </div>
-            </section>
-        </main>
-        
-        <footer>
-            <div class="footer-info">
-                BOTOPAI.COM | BLOCKCHAIN-OPTIMIZED TRADING AI PROTOCOL
-            </div>
-            <div class="footer-info">
-                NETWORK STATUS: <span class="chain-status">X402 ACTIVE • AI SYNCED • BLOCKS VALIDATED</span>
-            </div>
-        </footer>
+
+    <!-- BACKGROUND: The CSS Robot Head -->
+    <div class="robot-layer">
+        <div class="mecha-head">
+            <div class="visor"></div>
+            <!-- Decorative Circuit Lines -->
+            <div class="detail-line d1"></div>
+            <div class="detail-line d2"></div>
+            <div class="detail-line d3"></div>
+        </div>
     </div>
 
+    <!-- BACKGROUND: The Particle Network Canvas -->
+    <canvas id="neuralCanvas"></canvas>
+
+    <header>
+        <div class="brand-container">
+            <h1 class="domain-name">
+                <span class="part-botop">BOTOP</span>
+                <span class="part-ai">AI</span>
+                <span class="part-com">.com</span>
+            </h1>
+            <div class="tagline">[ BOT OPERATIONS + TOP TIER AI ]</div>
+        </div>
+
+        <div class="offer-card">
+            <div class="price">$1,800 USD</div>
+            <div class="terms">Financing: 6 Monthly Installments Available</div>
+            
+            <a href="https://www.spaceship.com/s/buy/botopai.com/WLxk7zq5NP77mEv4" target="_blank" class="btn-buy">
+                Buy Now 🚀
+            </a>
+            
+            <button class="btn-contact" onclick="copyEmail()">
+                Email Seller
+            </button>
+        </div>
+    </header>
+
+    <section class="use-cases">
+        <h2 class="section-title">Future Applications</h2>
+        <div class="grid">
+            <div class="card"><div class="icon-box i-web3"><div></div></div><h3>Web3 Autonomous Agents</h3></div>
+            <div class="card"><div class="icon-box i-robot"><div></div></div><h3>Industrial Robotics (OpAI)</h3></div>
+            <div class="card"><div class="icon-box i-gen"><div></div></div><h3>Generative AI Models</h3></div>
+            <div class="card"><div class="icon-box i-top"><div></div></div><h3>Top-Tier AI Consulting</h3></div>
+            <div class="card"><div class="icon-box i-trade"><div></div></div><h3>Automated Trading Bots</h3></div>
+            <div class="card"><div class="icon-box i-log"><div></div></div><h3>Smart Logistics AI</h3></div>
+            <div class="card"><div class="icon-box i-sec"><div></div></div><h3>AI Defense Systems</h3></div>
+            <div class="card"><div class="icon-box i-med"><div></div></div><h3>Healthcare Robotics</h3></div>
+            <div class="card"><div class="icon-box i-cs"><div></div></div><h3>Customer Service AI</h3></div>
+            <div class="card"><div class="icon-box i-iot"><div></div></div><h3>IoT Fleet Management</h3></div>
+            <div class="card"><div class="icon-box i-meta"><div></div></div><h3>Metaverse NPC Brains</h3></div>
+            <div class="card"><div class="icon-box i-space"><div></div></div><h3>Space Exploration AI</h3></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Disclaimer: 'BotopAI.com' is a premium domain name for sale. We are not affiliated with any specific company or trademark. Usage examples are for descriptive purposes only.</p>
+        <p>&copy; 2024 BotopAI. All Rights Reserved.</p>
+    </footer>
+
+    <div id="toast" class="toast">Email Copied to Clipboard!</div>
+
     <script>
-        // 区块链网络可视化
-        const canvas = document.getElementById('blockchain-canvas');
-        const ctx = canvas.getContext('2d');
-        let nodes = [];
-        let transactions = [];
-        const nodeCount = 30;
-        
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-        
-        class BlockchainNode {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 6 + 3;
-                this.type = Math.random() > 0.66 ? 'miner' : Math.random() > 0.33 ? 'validator' : 'node';
-                this.color = this.type === 'miner' ? 'rgba(255, 107, 53, 0.9)' : 
-                            this.type === 'validator' ? 'rgba(0, 255, 136, 0.9)' : 'rgba(77, 139, 255, 0.9)';
-                this.pulse = Math.random() * Math.PI * 2;
-                this.pulseSpeed = Math.random() * 0.03 + 0.01;
-                this.connections = [];
-                this.maxConnections = Math.floor(Math.random() * 3) + 2;
-            }
-            
-            update() {
-                this.pulse += this.pulseSpeed;
-                if (this.pulse > Math.PI * 2) this.pulse = 0;
-                
-                // 轻微浮动
-                this.x += (Math.random() - 0.5) * 0.3;
-                this.y += (Math.random() - 0.5) * 0.3;
-                
-                // 保持在边界内
-                this.x = Math.max(this.size, Math.min(canvas.width - this.size, this.x));
-                this.y = Math.max(this.size, Math.min(canvas.height - this.size, this.y));
-            }
-            
-            draw() {
-                const pulseSize = Math.sin(this.pulse) * 2;
-                
-                // 绘制节点
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size + pulseSize, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-                
-                // 节点光环
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size + pulseSize + 5, 0, Math.PI * 2);
-                ctx.strokeStyle = this.color.replace('0.9', '0.3');
-                ctx.lineWidth = 1;
-                ctx.stroke();
-            }
-        }
-        
-        class Transaction {
-            constructor(fromNode, toNode) {
-                this.from = fromNode;
-                this.to = toNode;
-                this.progress = 0;
-                this.speed = Math.random() * 0.02 + 0.01;
-                this.color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.8)`;
-                this.size = Math.random() * 3 + 1;
-            }
-            
-            update() {
-                this.progress += this.speed;
-                return this.progress <= 1;
-            }
-            
-            draw() {
-                const x = this.from.x + (this.to.x - this.from.x) * this.progress;
-                const y = this.from.y + (this.to.y - this.from.y) * this.progress;
-                
-                // 绘制交易点
-                ctx.beginPath();
-                ctx.arc(x, y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-                
-                // 绘制交易轨迹
-                ctx.beginPath();
-                ctx.moveTo(this.from.x, this.from.y);
-                ctx.lineTo(x, y);
-                ctx.strokeStyle = this.color.replace('0.8', '0.2');
-                ctx.lineWidth = 0.5;
-                ctx.stroke();
-            }
-        }
-        
-        function initBlockchain() {
-            nodes = [];
-            for (let i = 0; i < nodeCount; i++) {
-                nodes.push(new BlockchainNode());
-            }
-            
-            // 创建节点连接
-            nodes.forEach(node => {
-                for (let i = 0; i < node.maxConnections; i++) {
-                    const randomNode = nodes[Math.floor(Math.random() * nodes.length)];
-                    if (randomNode !== node && !node.connections.includes(randomNode)) {
-                        node.connections.push(randomNode);
-                    }
-                }
+        // --- Copy Email Function ---
+        function copyEmail() {
+            const email = "joshua369x@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const toast = document.getElementById("toast");
+                toast.style.display = "block";
+                toast.innerText = email + " copied!";
+                setTimeout(() => { toast.style.display = "none"; }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
             });
         }
-        
-        function drawConnections() {
-            nodes.forEach(node => {
-                node.connections.forEach(target => {
-                    const dx = node.x - target.x;
-                    const dy = node.y - target.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-                    
-                    if (distance < 300) {
-                        const opacity = 0.3 * (1 - distance / 300);
+
+        // --- Neural Network Particle Animation ---
+        const canvas = document.getElementById('neuralCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const particles = [];
+        const particleCount = 60; // Keep count low for performance
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1;
+                this.vy = (Math.random() - 0.5) * 1;
+                this.size = Math.random() * 2;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // Bounce off edges
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = "#bc13fe";
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Connect particles to the center (The Robot Head)
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+
+                // Connect to other particles
+                for (let j = index + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 100) {
                         ctx.beginPath();
-                        ctx.moveTo(node.x, node.y);
-                        ctx.lineTo(target.x, target.y);
-                        ctx.strokeStyle = `rgba(157, 78, 221, ${opacity})`;
-                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(188, 19, 254, ${0.1 - dist/1000})`;
                         ctx.stroke();
                     }
-                });
-            });
-        }
-        
-        function createRandomTransaction() {
-            if (Math.random() < 0.05 && nodes.length >= 2) {
-                const fromIndex = Math.floor(Math.random() * nodes.length);
-                let toIndex;
-                do {
-                    toIndex = Math.floor(Math.random() * nodes.length);
-                } while (toIndex === fromIndex);
-                
-                transactions.push(new Transaction(nodes[fromIndex], nodes[toIndex]));
-            }
-        }
-        
-        function animate() {
-            ctx.fillStyle = 'rgba(10, 15, 28, 0.05)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            
-            // 绘制连接
-            drawConnections();
-            
-            // 更新和绘制节点
-            nodes.forEach(node => {
-                node.update();
-                node.draw();
-            });
-            
-            // 创建新交易
-            createRandomTransaction();
-            
-            // 更新和绘制交易
-            transactions = transactions.filter(transaction => {
-                const stillActive = transaction.update();
-                if (stillActive) {
-                    transaction.draw();
                 }
-                return stillActive;
+
+                // Connect to Robot Head (The "Brain" connection)
+                const distToCenter = Math.hypot(p.x - centerX, p.y - centerY);
+                if (distToCenter < 300) {
+                     ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(centerX, centerY - 50); // Connect to top of head
+                    ctx.strokeStyle = `rgba(0, 243, 255, ${0.05})`;
+                    ctx.stroke();
+                }
             });
-            
-            // 绘制区块确认效果
-            if (Math.random() < 0.01) {
-                const node = nodes[Math.floor(Math.random() * nodes.length)];
-                
-                const gradient = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, 50);
-                gradient.addColorStop(0, node.color.replace('0.9', '0.6'));
-                gradient.addColorStop(1, node.color.replace('0.9', '0'));
-                
-                ctx.fillStyle = gradient;
-                ctx.fillRect(node.x - 50, node.y - 50, 100, 100);
-            }
-            
+
             requestAnimationFrame(animate);
         }
-        
-        initBlockchain();
+
         animate();
-        
-        // 交互功能
-        const acquireButton = document.getElementById('acquireButton');
-        const emailDisplay = document.getElementById('emailDisplay');
-        
-        acquireButton.addEventListener('click', function() {
-            const originalText = this.textContent;
-            this.textContent = 'DEPLOYING SMART CONTRACT...';
-            this.style.background = 'linear-gradient(90deg, var(--blockchain-purple), var(--x402-orange))';
-            
-            setTimeout(() => {
-                this.textContent = 'VERIFYING ON-CHAIN TRANSACTION...';
-                
-                setTimeout(() => {
-                    window.location.href = 'mailto:joshua369x@gmail.com?subject=Botopai.com%20Domain%20Acquisition%20(X402%20Protocol)&body=I%20am%20interested%20in%20acquiring%20Botopai.com%20for%20%2444,800%20for%20Blockchain-AI%20integration.%20Crypto%20payment%20available.%20Please%20provide%20details.';
-                    
-                    setTimeout(() => {
-                        this.textContent = originalText;
-                        this.style.background = 'linear-gradient(90deg, var(--crypto-green), var(--ai-blue))';
-                    }, 3000);
-                }, 1500);
-            }, 1500);
-        });
-        
-        emailDisplay.addEventListener('click', function() {
-            const originalText = this.textContent;
-            this.textContent = 'ADDRESS COPIED TO MEMPOOL ✓';
-            this.style.background = 'rgba(0, 255, 0, 0.2)';
-            this.style.color = '#00ff00';
-            
-            navigator.clipboard.writeText('joshua369x@gmail.com').then(() => {
-                setTimeout(() => {
-                    this.textContent = originalText;
-                    this.style.background = 'rgba(0, 255, 136, 0.1)';
-                    this.style.color = 'var(--crypto-green)';
-                }, 2000);
-            });
-        });
-        
-        // 键盘快捷键：B键添加新区块
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'b' || e.key === 'B') {
-                // 添加新节点
-                nodes.push(new BlockchainNode());
-                
-                // 创建交易爆发
-                for (let i = 0; i < 5; i++) {
-                    setTimeout(() => {
-                        if (nodes.length >= 2) {
-                            const fromIndex = Math.floor(Math.random() * nodes.length);
-                            let toIndex;
-                            do {
-                                toIndex = Math.floor(Math.random() * nodes.length);
-                            } while (toIndex === fromIndex);
-                            
-                            transactions.push(new Transaction(nodes[fromIndex], nodes[toIndex]));
-                        }
-                    }, i * 100);
-                }
-            }
-        });
-        
-        // 页面加载效果
-        window.addEventListener('load', () => {
-            document.querySelector('.logo').style.opacity = '1';
-            
-            // 特性卡片延迟显示
-            const features = document.querySelectorAll('.feature');
-            features.forEach((feature, index) => {
-                setTimeout(() => {
-                    feature.style.opacity = '1';
-                    feature.style.transform = 'translateY(0)';
-                }, 300 + index * 200);
-            });
-        });
     </script>
 </body>
 </html>
